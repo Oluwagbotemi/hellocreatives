@@ -1,11 +1,11 @@
 export const blog14 = {
   id: "9871ae2b-64b2-4492-8a87-efb96ccc1014",
-  slug: "defining-your-value-and-standing-out-amongst-your-peers-part-1",
+  slug: "the-differentiation-advantage-1",
   author: "Jeremiah Folorunso",
   authorRole: "Product Designer",
   authorImage: "/images/author-image.jpg",
   ogImage: "/images/blog-post-image.svg",
-  title: "The Differentation Advantage I - Defining Your Value and Standing Out",
+  title: "The Differentiation Advantage I - Defining Your Value and Standing Out",
   body: `
     
     <div style="max-width: 700px; margin: 3rem auto; text-align: center;">

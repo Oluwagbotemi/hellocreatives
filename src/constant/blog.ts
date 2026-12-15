@@ -14,8 +14,20 @@ import { blog7 } from "./single-blog/blog7";
 import { blog8 } from "./single-blog/blog8";
 import { blog9 } from "./single-blog/blog9";
 
-
-
 export const bloglist = [
-    blog1,blog2,blog3,blog4,blog5,blog6,blog7,blog8,blog9,blog10,blog11,blog12,blog13,blog14,blog15
-]
+  blog1,
+  blog2,
+  blog3,
+  blog4,
+  blog5,
+  blog6,
+  blog7,
+  blog8,
+  blog9,
+  blog10,
+  blog11,
+  blog12,
+  blog13,
+  blog14,
+  blog15,
+];
