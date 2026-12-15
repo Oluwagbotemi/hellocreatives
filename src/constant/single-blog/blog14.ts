@@ -5,7 +5,7 @@ export const blog14 = {
   authorRole: "Product Designer",
   authorImage: "/images/author-image.jpg",
   ogImage: "/images/blog-post-image.svg",
-  title: "Defining Your Value and Standing Out Amongst Your Peers (Part 1)",
+  title: "The Differentation Advantage I - Defining Your Value and Standing Out",
   body: `
     
     <div style="max-width: 700px; margin: 3rem auto; text-align: center;">
