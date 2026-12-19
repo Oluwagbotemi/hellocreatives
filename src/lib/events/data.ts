@@ -40,7 +40,6 @@ const PUBLIC_FIELDS = groq`
     mapsLink,
     bringAlong,
     recordingUrl,
-    details,
     speakers[]{ name, bio, photo, linkedinUrl }
 `
 
@@ -52,7 +51,6 @@ const toEvent = (raw: RawEvent): PrivateEvent => ({
     address: raw.locationType === 'inPerson' ? raw.address || null : null,
     bringAlong: raw.bringAlong || null,
     recordingUrl: raw.recordingUrl || null,
-    details: raw.details || null,
     speakers: (raw.speakers ?? [])
         .filter((s) => s?.name)
         .map((s) => ({

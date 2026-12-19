@@ -1,8 +1,8 @@
 import { cn } from '@/lib/utils'
 
 /** Card frame used on the event details page (left column). */
-export const DetailsCard = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-    <section className={cn('w-full min-w-0 overflow-clip rounded-[24px] bg-[#FBFBFB] p-[4px]', className)}>
+export const DetailsCard = ({ children, className, ...rest }: React.HTMLAttributes<HTMLElement>) => (
+    <section {...rest} className={cn('w-full min-w-0 overflow-clip rounded-[24px] bg-[#FBFBFB] p-[4px]', className)}>
         <div className='flex flex-col gap-[24px] rounded-[22px] bg-white p-[16px] md:p-[28px]'>{children}</div>
     </section>
 )
