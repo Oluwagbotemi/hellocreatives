@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const PLATFORM_OPTIONS = [
     { title: 'Google Meet', value: 'googleMeet' },
@@ -17,6 +17,7 @@ export const eventType = defineType({
     groups: [
         { name: 'details', title: 'Details', default: true },
         { name: 'location', title: 'Location' },
+        { name: 'page', title: 'Details page' },
         { name: 'after', title: 'After the event' },
     ],
     fields: [
@@ -177,6 +178,52 @@ export const eventType = defineType({
             type: 'url',
             group: 'location',
             hidden: ({ document }) => (document as EventDocument | undefined)?.locationType !== 'inPerson',
+        }),
+        defineField({
+            name: 'details',
+            title: 'Full description',
+            description:
+                'Shown in the "Description" box on the event\'s details page. Leave an empty line between paragraphs.',
+            type: 'text',
+            rows: 10,
+            group: 'page',
+        }),
+        defineField({
+            name: 'speakers',
+            title: 'Speakers',
+            description: 'Shown on the details page. Drag to change the order.',
+            type: 'array',
+            group: 'page',
+            of: [
+                defineArrayMember({
+                    type: 'object',
+                    name: 'speaker',
+                    fields: [
+                        defineField({ name: 'name', title: 'Name', type: 'string', validation: (rule) => rule.required() }),
+                        defineField({
+                            name: 'photo',
+                            title: 'Photo',
+                            description:
+                                'Transparent PNG (background removed), head and shoulders, portrait shape (e.g. 800 × 1000).',
+                            type: 'image',
+                        }),
+                        defineField({
+                            name: 'bio',
+                            title: 'Short bio',
+                            description: 'Leave an empty line between paragraphs.',
+                            type: 'text',
+                            rows: 5,
+                            validation: (rule) => rule.max(600),
+                        }),
+                        defineField({
+                            name: 'linkedinUrl',
+                            title: 'LinkedIn profile link',
+                            type: 'url',
+                        }),
+                    ],
+                    preview: { select: { title: 'name', media: 'photo' } },
+                }),
+            ],
         }),
         defineField({
             name: 'recordingUrl',
