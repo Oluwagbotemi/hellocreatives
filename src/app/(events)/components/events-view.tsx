@@ -3,10 +3,10 @@
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
-import { toggleDomain } from '@/lib/helpers/getSubdomain'
 import type { BookingResult, PublicEvent } from '@/lib/events/types'
 import type { ShareOutcome } from '../use-event-share'
 import EventCard from './event-card'
+import VisitMainSiteButton from './visit-main-site-button'
 import PastEventCard from './past-event-card'
 import RegisterModal from './register-modal'
 import BookingSuccessModal from './booking-success-modal'
@@ -18,6 +18,8 @@ interface EventsViewProps {
     past: PublicEvent[]
     /** From a shared link (?event=…): opens that event's registration form. */
     initialEventSlug?: string
+    /** "" on events.hellocreatives.io, "/events" elsewhere. */
+    detailsBasePath: string
 }
 
 const SHARE_MESSAGES: Partial<Record<ShareOutcome, string>> = {
@@ -25,7 +27,7 @@ const SHARE_MESSAGES: Partial<Record<ShareOutcome, string>> = {
     failed: 'Couldn’t create the image. Please try again.',
 }
 
-const EventsView = ({ upcoming, past, initialEventSlug }: EventsViewProps) => {
+const EventsView = ({ upcoming, past, initialEventSlug, detailsBasePath }: EventsViewProps) => {
     const [tab, setTab] = useState<Tab>(() =>
         initialEventSlug && past.some((e) => e.slug === initialEventSlug) ? 'past' : 'upcoming'
     )
@@ -60,14 +62,7 @@ const EventsView = ({ upcoming, past, initialEventSlug }: EventsViewProps) => {
         <div className='w-full pb-[72px] pt-[84px] lg:pt-[42px]'>
             {/* Header */}
             <div className='flex max-w-[477px] flex-col gap-[48px]'>
-                <button
-                    type='button'
-                    onClick={() => toggleDomain('events')}
-                    className='flex h-[33px] w-fit cursor-pointer items-center gap-[8px] rounded-[108px] border border-[#E1E7EC] bg-white px-[12px] font-display text-[16px] font-semibold text-black'
-                >
-                    <Image src='/icons/globe.svg' alt='' width={16} height={16} />
-                    Visit HelloCreative.io
-                </button>
+                <VisitMainSiteButton />
                 <div className='flex flex-col gap-[24px]'>
                     <Image
                         src='/icons/active-podcast-icon.svg'
@@ -134,7 +129,7 @@ const EventsView = ({ upcoming, past, initialEventSlug }: EventsViewProps) => {
                             key={event.id}
                             event={event}
                             onRegister={setRegistering}
-                            onShared={handleShared}
+                            detailsBasePath={detailsBasePath}
                         />
                     ) : (
                         <PastEventCard key={event.id} event={event} />

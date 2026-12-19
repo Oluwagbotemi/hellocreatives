@@ -12,7 +12,7 @@ const atNoonLagos = (daysFromNow: number) => {
     return d.toISOString()
 }
 
-const base = {
+const base: Omit<PrivateEvent, 'id' | 'slug' | 'eventType' | 'graphicUrl' | 'startsAt' | 'locationType' | 'platform' | 'callLink'> = {
     title: 'Let’s Build A Website with AI',
     description:
         'Learn from the Head of Design at Paystack on how designers work with AI and their transition to Design Engineers.',
@@ -22,7 +22,23 @@ const base = {
     address: null,
     directionsUrl: null,
     recordingUrl: null,
-} as const
+    details:
+        'Let me be honest, there are moments I’ve set goals, created the best plans, even committed to getting the work done … and oh well, I still didn’t follow through.\n\nAnd for the longest time, I did think it was a discipline problem on my part.\n\nBut recently, I came across something called the Upper Limit Problem in a book titled “The Mountain Is You”. Psychologists say it is a concept that explains this invisible ceiling we sometimes hit when things start to go too well.',
+    speakers: [
+        {
+            name: 'Jeremiah Folorunso',
+            bio: 'Jeremiah Folorunso currently functions as a Lead, Product Designer at Soft Alliance & Resource Limited.\n\nWith an innate talent for visualising and translating complex ideas, he transforms conceptual visions into tangible, compelling solutions that resonate with users on a profound level.',
+            photoUrl: '/images/events/sample-speaker.png',
+            linkedinUrl: 'https://www.linkedin.com/',
+        },
+        {
+            name: 'Guest Speaker',
+            bio: 'A second speaker, to show how the speakers card slides between people.',
+            photoUrl: '/images/events/sample-speaker.png',
+            linkedinUrl: null,
+        },
+    ],
+}
 
 export const SAMPLE_EVENTS: PrivateEvent[] = [
     {

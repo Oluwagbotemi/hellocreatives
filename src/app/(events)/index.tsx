@@ -28,9 +28,16 @@ export const getEventsMetadata = async (eventSlug?: string): Promise<Metadata> =
     }
 }
 
-const EventsPage = async ({ eventSlug }: { eventSlug?: string }) => {
+const EventsPage = async ({ eventSlug, detailsBasePath }: { eventSlug?: string; detailsBasePath: string }) => {
     const { upcoming, past } = splitEvents(await getPublicEvents())
-    return <EventsView upcoming={upcoming} past={past} initialEventSlug={eventSlug} />
+    return (
+        <EventsView
+            upcoming={upcoming}
+            past={past}
+            initialEventSlug={eventSlug}
+            detailsBasePath={detailsBasePath}
+        />
+    )
 }
 
 export default EventsPage

@@ -19,6 +19,17 @@ export interface PublicEvent {
     directionsUrl: string | null
     bringAlong: string | null
     recordingUrl: string | null
+    /** Longer write-up for the details page; paragraphs separated by blank lines. */
+    details: string | null
+    speakers: EventSpeaker[]
+}
+
+export interface EventSpeaker {
+    name: string
+    bio: string | null
+    /** Transparent PNG portrait. */
+    photoUrl: string | null
+    linkedinUrl: string | null
 }
 
 /** Full event, including the private call link. Server only. */

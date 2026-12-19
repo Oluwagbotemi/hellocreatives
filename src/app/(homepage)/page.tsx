@@ -22,7 +22,7 @@ const Home = async ({ searchParams }: Props) => {
     <>
       <Wrapper>
         {subdomain === 'blog' && <BlogList />}
-        {subdomain === 'events' && <EventsPage eventSlug={(await searchParams).event} />}
+        {subdomain === 'events' && <EventsPage eventSlug={(await searchParams).event} detailsBasePath='' />}
         {!isSection && <Homepage />}
       </Wrapper>
       {isSection && <Footer />}

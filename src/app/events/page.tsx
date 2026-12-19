@@ -14,7 +14,7 @@ export default async function EventsRoute({ searchParams }: Props) {
     return (
         <>
             <Wrapper>
-                <EventsPage eventSlug={(await searchParams).event} />
+                <EventsPage eventSlug={(await searchParams).event} detailsBasePath='/events' />
             </Wrapper>
             <Footer />
         </>

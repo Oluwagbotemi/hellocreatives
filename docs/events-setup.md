@@ -53,7 +53,8 @@ On preview links (`*.vercel.app`), the events page is at `/events` instead of th
 | What | Where |
 |---|---|
 | Events list | `events.hellocreatives.io` (or `/events`) |
-| Shared link | `events.hellocreatives.io/?event=<link-name>` opens that event's registration form |
+| Event details page | `events.hellocreatives.io/<link-name>` (or `/events/<link-name>` on previews). Cards link here with "See Details" |
+| Shared link / QR code | the event's details page. Old `?event=<link-name>` links still open the registration form |
 | Share image | `/api/events/<link-name>/share-image` (also used as the link preview) |
 | Registration | `/api/events/register`: saves to Sanity, emails the person with a calendar invite |
 | Studio | `/studio` |
@@ -62,3 +63,4 @@ On preview links (`*.vercel.app`), the events page is at `/events` instead of th
 - The call link is never in the public page. It's only returned after someone registers, and it's included in their email.
 - Registering twice with the same email doesn't create a duplicate or send a second email.
 - All times are shown in Lagos time (WAT).
+- In Studio, the **Details page** tab of an event has the **Full description** (blank line between paragraphs) and **Speakers** (name, transparent-PNG photo, short bio, LinkedIn link). Both are optional; their boxes are hidden on the page when empty.

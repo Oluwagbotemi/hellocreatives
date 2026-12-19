@@ -16,9 +16,12 @@ export const sanityClient = isSanityConfigured
 
 const imageBuilder = isSanityConfigured ? createImageUrlBuilder({ projectId, dataset }) : null
 
-type RawEvent = Omit<PrivateEvent, 'graphicUrl' | 'directionsUrl'> & {
-    graphic: { asset?: { _ref: string } } | null
+type SanityImage = { asset?: { _ref: string } } | null
+
+type RawEvent = Omit<PrivateEvent, 'graphicUrl' | 'directionsUrl' | 'speakers'> & {
+    graphic: SanityImage
     mapsLink: string | null
+    speakers: { name?: string; bio?: string; photo?: SanityImage; linkedinUrl?: string }[] | null
 }
 
 const PUBLIC_FIELDS = groq`
@@ -36,7 +39,9 @@ const PUBLIC_FIELDS = groq`
     address,
     mapsLink,
     bringAlong,
-    recordingUrl
+    recordingUrl,
+    details,
+    speakers[]{ name, bio, photo, linkedinUrl }
 `
 
 const toEvent = (raw: RawEvent): PrivateEvent => ({
@@ -47,6 +52,18 @@ const toEvent = (raw: RawEvent): PrivateEvent => ({
     address: raw.locationType === 'inPerson' ? raw.address || null : null,
     bringAlong: raw.bringAlong || null,
     recordingUrl: raw.recordingUrl || null,
+    details: raw.details || null,
+    speakers: (raw.speakers ?? [])
+        .filter((s) => s?.name)
+        .map((s) => ({
+            name: s.name!,
+            bio: s.bio || null,
+            linkedinUrl: s.linkedinUrl || null,
+            photoUrl:
+                s.photo?.asset && imageBuilder
+                    ? imageBuilder.image(s.photo).width(400).format('png').url()
+                    : null,
+        })),
     callLink: raw.callLink || null,
     // PNG so the share-image generator can use it as well.
     graphicUrl:

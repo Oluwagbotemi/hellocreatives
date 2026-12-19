@@ -35,7 +35,8 @@ export const toggleDomain = (
     // Keep previews on their own origin, even when production env vars exist.
     const fallbackPath = FALLBACK_PATHS[subdomain as Subdomain];
     if (fallbackPath && (hostname.endsWith('.vercel.app') || !baseDomain)) {
-        go(new URL(pathname === fallbackPath ? '/' : fallbackPath, origin).href);
+        const inSection = pathname === fallbackPath || pathname.startsWith(`${fallbackPath}/`);
+        go(new URL(inSection ? '/' : fallbackPath, origin).href);
         return;
     }
 
