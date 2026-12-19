@@ -63,4 +63,4 @@ On preview links (`*.vercel.app`), the events page is at `/events` instead of th
 - The call link is never in the public page. It's only returned after someone registers, and it's included in their email.
 - Registering twice with the same email doesn't create a duplicate or send a second email.
 - All times are shown in Lagos time (WAT).
-- In Studio, the **Details page** tab of an event has the **Full description** (blank line between paragraphs) and **Speakers** (name, transparent-PNG photo, short bio, LinkedIn link). Both are optional; their boxes are hidden on the page when empty.
+- In Studio, the **Details page** tab of an event has **Speakers** (name, transparent-PNG photo, short bio, LinkedIn link). It's optional; the Speakers box is hidden on the page when there are none. With several speakers the box moves through them automatically.

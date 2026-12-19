@@ -22,8 +22,6 @@ const base: Omit<PrivateEvent, 'id' | 'slug' | 'eventType' | 'graphicUrl' | 'sta
     address: null,
     directionsUrl: null,
     recordingUrl: null,
-    details:
-        'Let me be honest, there are moments I’ve set goals, created the best plans, even committed to getting the work done … and oh well, I still didn’t follow through.\n\nAnd for the longest time, I did think it was a discipline problem on my part.\n\nBut recently, I came across something called the Upper Limit Problem in a book titled “The Mountain Is You”. Psychologists say it is a concept that explains this invisible ceiling we sometimes hit when things start to go too well.',
     speakers: [
         {
             name: 'Jeremiah Folorunso',
@@ -77,6 +75,7 @@ export const SAMPLE_EVENTS: PrivateEvent[] = [
         locationType: 'virtual',
         platform: 'microsoftTeams',
         callLink: 'https://teams.microsoft.com/sample-link',
+        speakers: base.speakers.slice(0, 1),
     },
     {
         ...base,

@@ -133,3 +133,8 @@
     letter-spacing: -1%;
   }
 }
+/* Event details page: green bar filling up in the Speakers card */
+@keyframes speaker-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}

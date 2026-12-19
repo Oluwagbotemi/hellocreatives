@@ -57,7 +57,7 @@ const EventDetailsView = ({ event, eventsListHref }: EventDetailsViewProps) => {
                 </DetailsCard>
 
                 {/* Date, location, register and share (right column on desktop, sticky) */}
-                <aside className='w-full overflow-clip rounded-[24px] bg-[#FBFBFB] p-[4px] lg:sticky lg:top-6 lg:col-start-2 lg:row-span-3 lg:row-start-1'>
+                <aside className='w-full overflow-clip rounded-[24px] bg-[#FBFBFB] p-[4px] lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1'>
                     <div className='flex flex-col gap-[20px] rounded-[22px] bg-white p-[12px] md:p-[16px]'>
                         <EventDetails event={event} />
                         <EventDetailsActions event={event} isPast={isPast} />
@@ -70,12 +70,6 @@ const EventDetailsView = ({ event, eventsListHref }: EventDetailsViewProps) => {
                     </div>
                 )}
 
-                {event.details && (
-                    <DetailsCard className='lg:col-start-1'>
-                        <h2 className='font-sans text-[20px] font-semibold text-black'>Description</h2>
-                        <Paragraphs text={event.details} />
-                    </DetailsCard>
-                )}
             </div>
         </div>
     )

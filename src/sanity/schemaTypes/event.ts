@@ -180,15 +180,6 @@ export const eventType = defineType({
             hidden: ({ document }) => (document as EventDocument | undefined)?.locationType !== 'inPerson',
         }),
         defineField({
-            name: 'details',
-            title: 'Full description',
-            description:
-                'Shown in the "Description" box on the event\'s details page. Leave an empty line between paragraphs.',
-            type: 'text',
-            rows: 10,
-            group: 'page',
-        }),
-        defineField({
             name: 'speakers',
             title: 'Speakers',
             description: 'Shown on the details page. Drag to change the order.',
